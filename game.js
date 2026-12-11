@@ -169,7 +169,11 @@
           if(target)fire(t,target);
         }
       }
-      state.projectiles.forEach(p=>{p.life-=dt;if(!p.enemy.dead){p.tx=p.enemy.x;p.ty=p.enemy.y;}else p.life=0;});
+      state.projectiles.forEach(p=>{
+        p.life-=dt;
+        if(!p.enemy.dead){p.tx=p.enemy.x;p.ty=p.enemy.y;}else p.life=0;
+        if(p.life<=0&&!p.enemy.dead)damageEnemy(p.enemy,p.damage,p.tower);
+      });
       state.projectiles=state.projectiles.filter(p=>p.life>0);
       if(state.spawning===0&&!state.enemies.some(e=>!e.dead)){
         state.running=false;
