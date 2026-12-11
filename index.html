@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="Anime Legends: Defesa Multiversal — um tower defense de universos de anime.">
+  <title>ANIME LEGENDS | Defesa Multiversal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Anime Legends início">
+        <span class="brand-mark">A<span>L</span></span>
+        <span class="brand-copy"><strong>ANIME LEGENDS</strong><small>DEFESA MULTIVERSAL</small></span>
+      </a>
+      <div class="top-status">
+        <span class="status-dot"></span>
+        <span>PROTÓTIPO JOGÁVEL</span>
+      </div>
+      <div class="top-currencies">
+        <div class="currency"><span class="currency-icon yen">¥</span><strong id="money">500</strong><small>IENES</small></div>
+        <div class="currency"><span class="currency-icon gem">◆</span><strong id="gems">0</strong><small>GEMAS</small></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-heading">
+        <div>
+          <p class="eyebrow">UM CONFLITO ENTRE DIMENSÕES</p>
+          <h1>DEFESA <span>MULTIVERSAL</span></h1>
+          <p class="subtitle">Reúna seus heróis, monte sua estratégia e proteja o núcleo dimensional.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="chapter-label">MISSÃO ATUAL</span>
+          <strong>01 <i>/</i> O PORTAL ABERTO</strong>
+          <span class="chapter-progress"><i id="mission-progress"></i></span>
+        </div>
+      </section>
+
+      <section class="game-layout">
+        <div class="battle-column">
+          <div class="battle-toolbar">
+            <div class="battle-name"><span class="live-pulse"></span><div><strong>CAMPO DE BATALHA</strong><small>SETOR 01 · CIDADE EM RUÍNAS</small></div></div>
+            <div class="battle-stats">
+              <div><small>ONDA</small><strong id="wave">0</strong></div>
+              <div><small>BASE</small><strong id="lives">20 <em>♥</em></strong></div>
+              <div><small>ELIMINADOS</small><strong id="kills">0</strong></div>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="battlefield" width="960" height="520" aria-label="Campo de batalha. Escolha um herói e clique em uma plataforma vazia para posicioná-lo."></canvas>
+            <div class="canvas-hint" id="canvas-hint"><span>＋</span> Escolha um herói e clique em uma plataforma vazia</div>
+            <div class="wave-alert" id="wave-alert" aria-live="polite"></div>
+            <div class="game-overlay hidden" id="game-overlay">
+              <div class="overlay-panel"><span class="eyebrow" id="overlay-eyebrow">MISSÃO ENCERRADA</span><h2 id="overlay-title">FIM DE JOGO</h2><p id="overlay-message">O núcleo dimensional foi destruído.</p><button class="primary-button" id="restart-button">JOGAR NOVAMENTE</button></div>
+            </div>
+          </div>
+          <div class="battle-footer">
+            <span><i class="legend-path"></i> Rota dos inimigos</span>
+            <span><i class="legend-pad"></i> Plataformas de heróis</span>
+            <span class="footer-tip">Dica: selecione um herói para ver seu alcance.</span>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <section class="panel-block command-panel">
+            <div class="panel-title"><div><span class="panel-kicker">CONTROLE DE MISSÃO</span><h2>COMANDOS</h2></div><span class="panel-icon">⌘</span></div>
+            <div class="wave-box"><div><small>PRÓXIMA ONDA</small><strong id="next-wave">01</strong></div><span class="wave-threat" id="wave-threat">AMEAÇA BAIXA</span></div>
+            <button class="primary-button full-button" id="start-wave"><span>▶</span> INICIAR ONDA</button>
+            <button class="secondary-button full-button" id="pause-button" disabled>Ⅱ PAUSAR</button>
+            <p class="micro-copy" id="battle-message">Posicione seus heróis antes de iniciar a missão.</p>
+          </section>
+
+          <section class="panel-block roster-panel">
+            <div class="panel-title"><div><span class="panel-kicker">RECRUTAMENTO</span><h2>SELECIONE UM HERÓI</h2></div><span class="unit-count" id="unit-count">0/6</span></div>
+            <div class="hero-roster" id="hero-roster">
+              <button class="hero-card selected" data-unit="naruto" type="button">
+                <span class="hero-portrait naruto"><i></i><b></b></span><span class="hero-info"><strong>NARUTO</strong><small>VELOZ · ÁREA</small><em>¥ 150</em></span><span class="rarity rare">R</span>
+              </button>
+              <button class="hero-card" data-unit="goku" type="button">
+                <span class="hero-portrait goku"><i></i><b></b></span><span class="hero-info"><strong>GOKU</strong><small>FORÇA · IMPACTO</small><em>¥ 230</em></span><span class="rarity epic">E</span>
+              </button>
+              <button class="hero-card" data-unit="gojo" type="button">
+                <span class="hero-portrait gojo"><i></i><b></b></span><span class="hero-info"><strong>GOJO</strong><small>ALCANCE · CONTROLE</small><em>¥ 270</em></span><span class="rarity legendary">L</span>
+              </button>
+              <button class="hero-card" data-unit="luffy" type="button">
+                <span class="hero-portrait luffy"><i></i><b></b></span><span class="hero-info"><strong>LUFFY</strong><small>GOLPE · ÁREA</small><em>¥ 180</em></span><span class="rarity rare">R</span>
+              </button>
+              <button class="hero-card" data-unit="tanjiro" type="button">
+                <span class="hero-portrait tanjiro"><i></i><b></b></span><span class="hero-info"><strong>TANJIRO</strong><small>PRECISÃO · CORTE</small><em>¥ 190</em></span><span class="rarity epic">E</span>
+              </button>
+              <button class="hero-card" data-unit="ichigo" type="button">
+                <span class="hero-portrait ichigo"><i></i><b></b></span><span class="hero-info"><strong>ICHIGO</strong><small>CRÍTICO · PODER</small><em>¥ 320</em></span><span class="rarity legendary">L</span>
+              </button>
+            </div>
+            <p class="micro-copy">Escolha um herói e clique em uma plataforma vazia no campo.</p>
+          </section>
+
+          <section class="panel-block selected-panel" id="selected-panel">
+            <div class="panel-title"><div><span class="panel-kicker">UNIDADE EM DESTAQUE</span><h2>HERÓI SELECIONADO</h2></div><span class="panel-icon">✦</span></div>
+            <div class="empty-selection" id="empty-selection"><span>✧</span><p>Nenhum herói posicionado.</p><small>Selecione uma unidade para começar.</small></div>
+            <div class="tower-details hidden" id="tower-details">
+              <div class="tower-heading"><span class="detail-avatar" id="detail-avatar"></span><div><strong id="detail-name">NARUTO</strong><small id="detail-level">NÍVEL 1 · RARO</small></div></div>
+              <div class="stat-grid"><div><small>DANO</small><strong id="detail-damage">18</strong></div><div><small>ALCANCE</small><strong id="detail-range">125</strong></div><div><small>ATAQUE</small><strong id="detail-speed">0.8s</strong></div></div>
+              <div class="xp-line"><span>PROGRESSO</span><strong id="detail-xp">0 / 100 XP</strong></div><div class="xp-track"><i id="detail-xp-bar"></i></div>
+              <div class="detail-actions"><button class="upgrade-button" id="upgrade-button">↑ EVOLUIR <small>¥ 120</small></button><button class="sell-button" id="sell-button">VENDER</button></div>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><span>ANIME LEGENDS <i>©</i> PROJETO EM DESENVOLVIMENTO</span><span>MAIS UNIVERSOS EM BREVE <b>✦</b></span></footer>
+  </div>
+</body>
+</html>
